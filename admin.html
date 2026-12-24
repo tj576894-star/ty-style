@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TY STYLE | Admin Dashboard</title>
+<title>SILKMARK COLLECTION | Pro Admin</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
@@ -53,7 +53,7 @@ button:hover{opacity:.85}
 .muted{color:#888;font-size:13px}
 .empty{padding:25px;text-align:center;color:#888;background:white;border-radius:10px}
 .review-stars{color:#e7a400;font-size:18px}
-.whatsapp{background:#25D366;color:white}
+.whatsapp{background:#25D366;color:white}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}.toolbar input{flex:1;min-width:180px}.product-card{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px}.product-thumb{width:110px;height:135px;object-fit:cover;border-radius:8px}.product-meta{min-width:0}.product-meta p{overflow-wrap:anywhere}@media(max-width:600px){.product-card{grid-template-columns:1fr}.product-thumb{width:100%;height:190px}}
 .mobile-menu{display:none;background:#222;color:white}
 @media(max-width:850px){
 .sidebar{width:190px}
@@ -78,7 +78,7 @@ button:hover{opacity:.85}
 <div class="layout">
 
 <aside class="sidebar" id="sidebar">
-    <div class="logo">TY <span>STYLE</span></div>
+    <div class="logo">SILKMARK <span>COLLECTION</span></div>
     <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
     <button class="nav-btn" data-page="orders">▣ Orders</button>
     <button class="nav-btn" data-page="products">◈ Products</button>
@@ -100,8 +100,8 @@ button:hover{opacity:.85}
 
 <section class="page active" id="dashboard">
     <div class="page-heading">
-        <h1>Dashboard Overview</h1>
-        <p>TY STYLE store ki complete summary.</p>
+        <h1>Store Dashboard</h1>
+        <p>SILKMARK COLLECTION — products, orders aur store performance.</p>
     </div>
 
     <div class="stats">
@@ -148,7 +148,7 @@ button:hover{opacity:.85}
     </div>
 
     <div class="section">
-        <h2>Add New Product</h2>
+        <h2 id="product-form-title">Add New Product</h2><p class="muted">Har category ka product add karo — custom category bhi likh sakte ho.</p>
         <div class="grid">
             <div class="field">
                 <label>Product Name</label>
@@ -164,12 +164,7 @@ button:hover{opacity:.85}
             </div>
             <div class="field">
                 <label>Category</label>
-                <select id="product-category">
-                    <option>Hoodies</option>
-                    <option>Shirts</option>
-                    <option>Pants</option>
-                    <option>Sweatshirts</option>
-                </select>
+                <input id="product-category" list="category-options" placeholder="Choose or type category" required><datalist id="category-options"><option value="Glasses"><option value="T-Shirts"><option value="Sweatshirts"><option value="Cargo Pants"><option value="Pants"><option value="Underwear"><option value="Caps"><option value="Hoodies"><option value="Watches"><option value="Shoes"><option value="Jeans"><option value="Shirts"></datalist>
             </div>
             <div class="field">
                 <label>Available Sizes</label>
@@ -178,14 +173,16 @@ button:hover{opacity:.85}
             <div class="field">
                 <label>Product Image URL</label>
                 <input id="product-image" placeholder="Image URL">
+<label>Available Colors</label><input id="product-colors" placeholder="Black, White, Grey">
+<label>Stock Quantity</label><input id="product-stock" type="number" min="0" value="10">
+<label>Product Description</label><textarea id="product-description" placeholder="Fabric, fit, features..."></textarea>
             </div>
         </div>
-        <button class="primary" id="add-product-btn">+ Add Product</button>
+        <button class="primary" id="add-product-btn">+ Add Product</button> <button class="grey" id="cancel-edit-btn" type="button" style="display:none">Cancel Edit</button>
     </div>
 
     <div class="section">
-        <h2>All Products</h2>
-        <div id="products-list"></div>
+        <h2>All Products</h2><div class="toolbar"><input id="product-search" placeholder="Search products..."><select id="product-filter"><option value="">All Categories</option></select><select id="stock-filter"><option value="">All Stock</option><option value="in">In Stock</option><option value="out">Out of Stock</option></select></div><div id="products-list"></div>
     </div>
 </section>
 
@@ -226,6 +223,7 @@ button:hover{opacity:.85}
 let products = [];
 let orders = [];
 let reviews = [];
+let editingProductId = null;
 
 const $ = id => document.getElementById(id);
 
@@ -298,195 +296,33 @@ async function loadProducts() {
     }
 }
 
-/* ADD PRODUCT */
-async function addProduct() {
-    const name = $("product-name").value.trim();
-    const price = Number($("product-price").value);
-    const saleInput = $("product-sale-price").value.trim();
-    const salePrice = saleInput === "" ? null : Number(saleInput);
-    const category = $("product-category").value;
-    const sizes = $("product-size").value.split(",").map(s => s.trim().toUpperCase()).filter(Boolean);
-    const image = $("product-image").value.trim();
-
-    if (!name || !price || price <= 0 || !sizes.length || !image) {
-        alert("Product ki tamam zaroori information fill karo.");
-        return;
-    }
-
-    if (salePrice !== null && (salePrice <= 0 || salePrice >= price)) {
-        alert("Sale price original price se kam honi chahiye.");
-        return;
-    }
-
-    const product = {
-        id: Date.now(),
-        name,
-        price,
-        ...(salePrice !== null ? {salePrice} : {}),
-        category,
-        sizes: [...new Set(sizes)],
-        sizeStock: Object.fromEntries([...new Set(sizes)].map(size => [size, true])),
-        image,
-        stock: true
-    };
-
-    products.push(product);
-
-    if (!await saveProducts()) {
-        products.pop();
-        return;
-    }
-
-    $("product-name").value = "";
-    $("product-price").value = "";
-    $("product-sale-price").value = "";
-    $("product-size").value = "";
-    $("product-image").value = "";
-
-    displayProducts();
-    updateDashboard();
-    alert("Product successfully add ho gaya!");
+/* PRODUCT MANAGEMENT */
+async function addProduct(){
+ const name=$("product-name").value.trim(),price=Number($("product-price").value),saleText=$("product-sale-price").value.trim(),salePrice=saleText===""?null:Number(saleText),category=$("product-category").value.trim(),image=$("product-image").value.trim(),sizes=[...new Set($("product-size").value.split(",").map(x=>x.trim().toUpperCase()).filter(Boolean))],colors=$("product-colors").value.split(",").map(x=>x.trim()).filter(Boolean),stockCount=Math.max(0,Number($("product-stock").value||0)),description=$("product-description").value.trim();
+ if(!name||!price||price<=0||!category||!image){alert("Name, price, category aur image zaroor fill karo.");return;}
+ if(salePrice!==null&&(!salePrice||salePrice<=0||salePrice>=price)){alert("Sale price original price se kam honi chahiye.");return;}
+ const backup=[...products],old=editingProductId?products.find(p=>String(p.id)===String(editingProductId)):null,item={...(old||{}),id:editingProductId||Date.now(),name,price,category,sizes,sizeStock:old?.sizeStock||Object.fromEntries(sizes.map(x=>[x,true])),image,colors,description,stockCount,stock:stockCount>0};
+ if(salePrice!==null)item.salePrice=salePrice;else delete item.salePrice;
+ if(editingProductId){const i=products.findIndex(p=>String(p.id)===String(editingProductId));products[i]=item;}else products.push(item);
+ if(!await saveProducts()){products=backup;return;}const edit=!!editingProductId;resetForm();displayProducts();updateDashboard();alert(edit?"Product update ho gaya!":"Product add ho gaya!");
 }
-
-$("add-product-btn").addEventListener("click", addProduct);
-
-/* DISPLAY PRODUCTS */
-function displayProducts() {
-    const list = $("products-list");
-    list.innerHTML = "";
-
-    if (!products.length) {
-        list.innerHTML = '<div class="empty">Abhi koi product nahi hai.</div>';
-        return;
-    }
-
-    products.forEach(product => {
-        const sizes = Array.isArray(product.sizes) ? product.sizes : [];
-
-        const sizeHTML = sizes.map(size => {
-            const available = product.sizeStock?.[size] !== false;
-            return `
-                <button class="size-option ${available ? "available" : "unavailable"}"
-                    data-action="size" data-id="${escapeHTML(product.id)}"
-                    data-size="${escapeHTML(size)}">
-                    ${escapeHTML(size)} — ${available ? "ON" : "OFF"}
-                </button>`;
-        }).join("");
-
-        const sale = Number(product.salePrice);
-        const hasDiscount = sale > 0 && sale < Number(product.price);
-
-        const div = document.createElement("div");
-        div.className = "product-card";
-
-        div.innerHTML = `
-            <h3>${escapeHTML(product.name)}</h3>
-            <p>Original Price: Rs. ${Number(product.price || 0).toLocaleString("en-PK")}</p>
-            <p>Sale Price: ${hasDiscount ? "Rs. " + sale.toLocaleString("en-PK") : "No discount"}</p>
-            ${hasDiscount ? `<p style="color:green;font-weight:bold">${Math.round((1-sale/product.price)*100)}% OFF</p>` : ""}
-            <p>Category: ${escapeHTML(product.category)}</p>
-            <p>Stock: <strong>${product.stock === false ? "OUT OF STOCK" : "IN STOCK"}</strong></p>
-            <p style="margin-top:12px"><strong>Manage Individual Sizes:</strong></p>
-            <div class="size-list">${sizeHTML || "No sizes added"}</div>
-            <div class="product-actions">
-                <button class="grey" data-action="discount" data-id="${escapeHTML(product.id)}">Edit Discount</button>
-                <button class="grey" data-action="price" data-id="${escapeHTML(product.id)}">Edit Price</button>
-                <button class="grey" data-action="stock" data-id="${escapeHTML(product.id)}">${product.stock === false ? "Stock ON" : "Out of Stock"}</button>
-                <button class="danger" data-action="delete" data-id="${escapeHTML(product.id)}">Delete</button>
-            </div>
-        `;
-        list.appendChild(div);
-    });
-
-    $("product-count").textContent = products.length;
+function resetForm(){editingProductId=null;["product-name","product-price","product-sale-price","product-category","product-size","product-image","product-colors","product-description"].forEach(x=>$(x).value="");$("product-stock").value=10;$("product-form-title").textContent="Add New Product";$("add-product-btn").textContent="+ Add Product";$("cancel-edit-btn").style.display="none";}
+$("add-product-btn").addEventListener("click",addProduct);$("cancel-edit-btn").addEventListener("click",resetForm);$("product-search").addEventListener("input",displayProducts);$("product-filter").addEventListener("change",displayProducts);$("stock-filter").addEventListener("change",displayProducts);
+function refreshFilters(){const cats=[...new Set(["Glasses","T-Shirts","Sweatshirts","Cargo Pants","Pants","Underwear","Caps","Hoodies","Watches","Shoes","Jeans",...products.map(p=>p.category).filter(Boolean)])].sort();const el=$("product-filter"),old=el.value;el.innerHTML='<option value="">All Categories</option>'+cats.map(x=>'<option>'+escapeHTML(x)+'</option>').join("");el.value=cats.includes(old)?old:"";}
+function displayProducts(){
+ const list=$("products-list");list.innerHTML="";refreshFilters();const q=$("product-search").value.toLowerCase(),cat=$("product-filter").value,stock=$("stock-filter").value,rows=products.filter(p=>(!q||String(p.name).toLowerCase().includes(q))&&(!cat||p.category===cat)&&(!stock||(stock==="in"?p.stock!==false&&Number(p.stockCount??1)>0:p.stock===false||Number(p.stockCount??0)<=0)));
+ if(!rows.length){list.innerHTML='<div class="empty">Koi product nahi mila.</div>';$("product-count").textContent=products.length;return;}
+ rows.forEach(p=>{const sizes=Array.isArray(p.sizes)?p.sizes:[],sizeHTML=sizes.map(z=>'<button class="size-option '+(p.sizeStock?.[z]===false?'unavailable':'available')+'" data-action="size" data-id="'+escapeHTML(p.id)+'" data-size="'+escapeHTML(z)+'">'+escapeHTML(z)+'</button>').join(""),d=document.createElement("div"),sale=Number(p.salePrice),has=sale>0&&sale<Number(p.price);d.className="product-card";
+ d.innerHTML='<img class="product-thumb" src="'+escapeHTML(p.image||"")+'" onerror="this.style.display=\'none\'"><div class="product-meta"><h3>'+escapeHTML(p.name)+'</h3><p>Category: '+escapeHTML(p.category)+'</p><p>Price: Rs. '+Number(p.price||0).toLocaleString("en-PK")+'</p><p>Sale: '+(has?'Rs. '+sale.toLocaleString("en-PK"):'None')+'</p><p>Stock: '+(p.stock===false?'OUT':'IN')+' · Qty '+Number(p.stockCount??1)+'</p><p>'+escapeHTML(p.description||"")+'</p><p>Colors: '+escapeHTML((p.colors||[]).join(", "))+'</p><div class="size-list">'+(sizeHTML||"No sizes")+'</div><div class="product-actions"><button class="primary" data-action="edit" data-id="'+escapeHTML(p.id)+'">Edit Product</button><button class="grey" data-action="discount" data-id="'+escapeHTML(p.id)+'">Edit Discount</button><button class="grey" data-action="price" data-id="'+escapeHTML(p.id)+'">Edit Price</button><button class="grey" data-action="stock" data-id="'+escapeHTML(p.id)+'">Toggle Stock</button><button class="danger" data-action="delete" data-id="'+escapeHTML(p.id)+'">Delete</button></div></div>';list.appendChild(d);});$("product-count").textContent=products.length;
 }
-
-/* PRODUCT BUTTON ACTIONS */
-$("products-list").addEventListener("click", async event => {
-    const button = event.target.closest("button[data-action]");
-    if (!button) return;
-
-    const id = button.dataset.id;
-    const product = products.find(p => String(p.id) === String(id));
-    if (!product) return;
-
-    const action = button.dataset.action;
-
-    if (action === "size") {
-        const size = button.dataset.size;
-        const oldValue = product.sizeStock?.[size] !== false;
-
-        product.sizeStock = product.sizeStock || {};
-        product.sizeStock[size] = !oldValue;
-
-        if (!await saveProducts()) product.sizeStock[size] = oldValue;
-        displayProducts();
-        return;
-    }
-
-    if (action === "stock") {
-        const oldValue = product.stock;
-        product.stock = product.stock === false;
-        if (!await saveProducts()) product.stock = oldValue;
-        displayProducts();
-        return;
-    }
-
-    if (action === "price") {
-        const oldPrice = product.price;
-        const value = prompt("New original price enter karo:", product.price);
-        if (value === null) return;
-
-        const newPrice = Number(value);
-        if (!newPrice || newPrice <= 0) {
-            alert("Valid price enter karo.");
-            return;
-        }
-
-        product.price = newPrice;
-        if (!await saveProducts()) product.price = oldPrice;
-        displayProducts();
-        return;
-    }
-
-    if (action === "discount") {
-        const oldSale = product.salePrice;
-        const value = prompt("Sale price enter karo. Discount hatane ke liye blank chhor do:", product.salePrice || "");
-
-        if (value === null) return;
-
-        if (value.trim() === "") {
-            delete product.salePrice;
-        } else {
-            const newSale = Number(value);
-            if (!newSale || newSale <= 0 || newSale >= Number(product.price)) {
-                alert("Sale price original price se kam honi chahiye.");
-                return;
-            }
-            product.salePrice = newSale;
-        }
-
-        if (!await saveProducts()) {
-            if (oldSale === undefined) delete product.salePrice;
-            else product.salePrice = oldSale;
-        }
-        displayProducts();
-        return;
-    }
-
-    if (action === "delete") {
-        if (!confirm("Kya tum ye product delete karna chahte ho?")) return;
-
-        const oldProducts = [...products];
-        products = products.filter(p => String(p.id) !== String(id));
-
-        if (!await saveProducts()) products = oldProducts;
-
-        displayProducts();
-        updateDashboard();
-    }
+$("products-list").addEventListener("click",async ev=>{
+ const b=ev.target.closest("button[data-action]");if(!b)return;const p=products.find(x=>String(x.id)===String(b.dataset.id));if(!p)return;const a=b.dataset.action;
+ if(a==="edit"){editingProductId=p.id;$("product-name").value=p.name||"";$("product-price").value=p.price||"";$("product-sale-price").value=p.salePrice||"";$("product-category").value=p.category||"";$("product-size").value=(p.sizes||[]).join(",");$("product-image").value=p.image||"";$("product-colors").value=(p.colors||[]).join(", ");$("product-stock").value=Number(p.stockCount??(p.stock===false?0:1));$("product-description").value=p.description||"";$("product-form-title").textContent="Edit Product";$("add-product-btn").textContent="Save Changes";$("cancel-edit-btn").style.display="inline-block";document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id==="products"));document.querySelectorAll(".nav-btn").forEach(x=>x.classList.toggle("active",x.dataset.page==="products"));$("page-title").textContent="Products";scrollTo({top:0,behavior:"smooth"});return;}
+ if(a==="size"){const z=b.dataset.size,old=p.sizeStock?.[z]!==false;p.sizeStock=p.sizeStock||{};p.sizeStock[z]=!old;if(!await saveProducts())p.sizeStock[z]=old;displayProducts();return;}
+ if(a==="stock"){const old=p.stock,qty=p.stockCount;p.stock=p.stock===false;p.stockCount=p.stock?Math.max(1,Number(qty||1)):0;if(!await saveProducts()){p.stock=old;p.stockCount=qty;}displayProducts();return;}
+ if(a==="price"||a==="discount"){const key=a==="price"?"price":"salePrice",old=p[key],v=prompt(a==="price"?"New price:":"Sale price (blank removes):",p[key]||"");if(v===null)return;if(a==="discount"&&v.trim()==="")delete p.salePrice;else{const n=Number(v);if(!n||n<=0||(a==="discount"&&n>=Number(p.price))){alert("Price valid nahi.");return;}p[key]=n;}if(!await saveProducts()){if(old===undefined)delete p[key];else p[key]=old;}displayProducts();return;}
+ if(a==="delete"&&confirm("Product delete karna hai?")){const old=[...products];products=products.filter(x=>String(x.id)!==String(p.id));if(!await saveProducts())products=old;displayProducts();updateDashboard();}
 });
-
 /* LOAD ORDERS */
 async function loadOrders() {
     try {
