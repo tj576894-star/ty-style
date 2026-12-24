@@ -143,8 +143,7 @@ function filterProducts(category) {
 
     const categoryAliases = {
         "t-shirts": "Shirts",
-        "t shirt": "Shirts",
-        "cargo pants": "Pants"
+        "t shirt": "Shirts"
     };
 
     const requested = String(category || "all").trim();
