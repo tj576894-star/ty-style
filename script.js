@@ -141,24 +141,31 @@ function openProduct(id) {
 
 function filterProducts(category) {
 
-    if (category === "all") {
+    const categoryAliases = {
+        "t-shirts": "Shirts",
+        "t shirt": "Shirts",
+        "cargo pants": "Pants"
+    };
 
+    const requested = String(category || "all").trim();
+    const normalized = categoryAliases[requested.toLowerCase()] || requested;
+
+    if (normalized.toLowerCase() === "all") {
         displayProducts();
-
-        return;
-
+    } else {
+        const filteredProducts = products.filter(product =>
+            String(product.category || "").trim().toLowerCase() === normalized.toLowerCase()
+        );
+        displayProducts(filteredProducts);
     }
 
-    const filteredProducts = products.filter(product =>
-        (product.category || "").toLowerCase() === category.toLowerCase()
-    );
+    const productsSection = document.getElementById("products") ||
+        document.querySelector(".products-section") ||
+        document.getElementById("product-container");
 
-    displayProducts(filteredProducts);
-
-    document.querySelector(".products").scrollIntoView({
-        behavior: "smooth"
-    });
-
+    if (productsSection) {
+        productsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 }
 
 
