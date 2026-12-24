@@ -1,288 +1,52 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="google-site-verification" content="9FMTyPYIrOgEdHx5uIQRGyKRDDZ13jnEymcu937a4g4" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>TY STYLE - Premium Clothing Store Pakistan</title>
-    <meta name="description" content="Shop trendy hoodies, shirts, pants and sweatshirts at TY STYLE.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-</head>
-
-<body>
-
-<!-- HEADER -->
-
-<header class="header">
-
-    <a href="#" class="logo" onclick="filterProducts('all'); return false;">
-        TY STYLE
-    </a>
-
-    <nav>
-        <a href="#" onclick="filterProducts('all'); return false;">Home</a>
-        <a href="#products" onclick="filterProducts('Hoodies'); return false;">Hoodies</a>
-        <a href="#products" onclick="filterProducts('Shirts'); return false;">Shirts</a>
-        <a href="#products" onclick="filterProducts('Pants'); return false;">Pants</a>
-        <a href="#products" onclick="filterProducts('Sweatshirts'); return false;">Sweatshirts</a>
-    </nav>
-
-    <!-- TROLLEY ICON -->
-
-  <button class="cart-icon" onclick="toggleCart()" aria-label="Shopping Trolley">
-
-    <svg viewBox="0 0 32 32" width="30" height="30"
-         fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round">
-
-        <path d="M2 4h4l4 19h16l4-14H8"/>
-        <path d="M11 23l-2 4h18"/>
-        <circle cx="13" cy="29" r="1.5"/>
-        <circle cx="25" cy="29" r="1.5"/>
-        <path d="M12 11h15M13 16h13"/>
-
-    </svg>
-
-    <span id="cart-count">0</span>
-
-</button>
-
-</header>
-
-
-<!-- HERO SECTION -->
-
-<section class="hero">
-
-    <div class="hero-content">
-
-        <p class="hero-tag">TY STYLE — NEW COLLECTION</p>
-
-        <h1>Upgrade Your Style</h1>
-
-        <p class="hero-description">
-            Discover modern streetwear. Wear your confidence.
-        </p>
-
-        <button onclick="document.querySelector('.products').scrollIntoView({behavior:'smooth'})">
-            SHOP NOW ↗
-        </button>
-
-    </div>
-
-    <div class="hero-bottom">
-        <span>PREMIUM QUALITY</span>
-        <span>MODERN STREETWEAR</span>
-        <span>MADE FOR YOUR STYLE</span>
-    </div>
-
-</section>
-
-
-<!-- CATEGORIES -->
-
-<section class="categories">
-
-    <p class="section-kicker">FIND YOUR LOOK</p>
-
-    <h2>Shop By Category</h2>
-
-    <div class="category-container">
-
-        <div class="category" onclick="filterProducts('Hoodies')">
-            <h3>Hoodies</h3>
-            <p>Latest Hoodies</p>
-        </div>
-
-        <div class="category" onclick="filterProducts('Shirts')">
-            <h3>Shirts</h3>
-            <p>Stylish Shirts</p>
-        </div>
-
-        <div class="category" onclick="filterProducts('Pants')">
-            <h3>Pants</h3>
-            <p>Comfortable Pants</p>
-        </div>
-
-        <div class="category" onclick="filterProducts('Sweatshirts')">
-            <h3>Sweatshirts</h3>
-            <p>New Collection</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PRODUCTS -->
-
-<section class="products" id="products">
-
-    <p class="section-kicker">CURATED FOR YOU</p>
-
-    <h2>Featured Products</h2>
-
-    <div id="product-container">
-        <p>Loading products...</p>
-    </div>
-
-</section>
-<!-- CART OVERLAY -->
-
-<div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
-
-<!-- CART DRAWER -->
-
-<aside id="cart-drawer" class="cart-drawer">
-
-    <div class="cart-header">
-        <div>
-            <p class="section-kicker">YOUR SELECTION</p>
-            <h2>Shopping Cart</h2>
-        </div>
-
-        <button class="close-cart" onclick="toggleCart()" aria-label="Close cart">
-            &times;
-        </button>
-    </div>
-
-    <div id="cart-items" class="cart-items">
-        <p class="empty-cart">Your cart is currently empty.</p>
-    </div>
-
-    <div class="cart-footer">
-        <div class="cart-total-row">
-            <span>Subtotal</span>
-            <strong>Rs. <span id="cart-total">0</span></strong>
-        </div>
-
-        <p class="cart-note">
-            To place an order, select a product and use its Buy Now option.
-        </p>
-
-        <button class="continue-shopping" onclick="toggleCart()">
-            CONTINUE SHOPPING
-        </button>
-    </div>
-
-</aside>
-
-
-<!-- ORDER CONFIRMATION -->
-
-<section id="order-confirmed-section" class="order-confirmed-section">
-
-    <div class="confirmation-content">
-        <div class="success-icon">✓</div>
-
-        <p class="section-kicker">TY STYLE</p>
-
-        <h2>Order Confirmed!</h2>
-
-        <p>
-            Thank you for shopping with us. Your order has been received.
-        </p>
-
-        <p class="order-number">
-            Order ID: <strong id="confirmed-order-id"></strong>
-        </p>
-
-        <button onclick="window.print()" class="print-button">
-            PRINT ORDER
-        </button>
-    </div>
-
-</section>
-
-
-<!-- INVOICE -->
-
-<section id="invoice-section" class="invoice-section">
-
-    <div class="invoice-header">
-        <div>
-            <p class="section-kicker">TY STYLE</p>
-            <h2>Order Invoice</h2>
-        </div>
-
-        <button onclick="window.print()" class="print-button">
-            PRINT INVOICE
-        </button>
-    </div>
-
-    <div id="invoice-content"></div>
-
-</section>
-
-
-<!-- ORDER TRACKING -->
-
-<section class="tracking-section" id="tracking">
-
-    <p class="section-kicker">ORDER UPDATES</p>
-
-    <h2>Track Your Order</h2>
-
-    <p>Enter your order ID to check your order status.</p>
-
-    <form id="tracking-form">
-
-        <input
-            type="text"
-            id="tracking-order-id"
-            placeholder="Enter your Order ID"
-            required
-        >
-
-        <button type="submit">TRACK ORDER</button>
-
-    </form>
-
-    <div id="tracking-result"></div>
-
-</section>
-
-
-<!-- FOOTER -->
-
-<footer class="footer">
-
-    <div class="footer-content">
-
-        <div class="footer-brand">
-            <h2>TY STYLE</h2>
-            <p>Wear your confidence. Define your style.</p>
-        </div>
-
-        <div class="footer-links">
-            <h3>Explore</h3>
-            <a href="#">Home</a>
-            <a href="#products">Shop</a>
-            <a href="#tracking">Track Order</a>
-        </div>
-
-        <div class="footer-links">
-            <h3>Categories</h3>
-            <a href="#products" onclick="filterProducts('Hoodies')">Hoodies</a>
-            <a href="#products" onclick="filterProducts('Shirts')">Shirts</a>
-            <a href="#products" onclick="filterProducts('Pants')">Pants</a>
-        </div>
-
-    </div>
-
-    <div class="footer-bottom">
-        <p>© 2026 TY STYLE. All Rights Reserved.</p>
-    </div>
-
-</footer>
-
-
-<script src="script.js"></script>
-
-</body>
-</html>
+SILKMARK COLLECTION | Premium Streetwear
+SILKMARK COLLECTION · PREMIUM STREETWEAR
+☰
+SILKMARK COLLECTION.
+COLLECTION
+SHOP
+BAG 0
+SILKMARK COLLECTION.
+×
+HOME
+GLASSES+
+ALL GLASSES
+T-SHIRTS+
+ALL T-SHIRTS
+SWEATSHIRTS+
+ALL SWEATSHIRTS
+CARGO PANTS+
+ALL CARGO PANTS
+PANTS+
+ALL PANTS
+UNDERWEAR+
+ALL UNDERWEAR
+CAPS+
+ALL CAPS
+HOODIES+
+ALL HOODIES
+WATCHES+
+ALL WATCHES
+SHOES+
+ALL SHOES
+JEANS+
+ALL JEANS
+NEW SEASON · NEW ATTITUDE
+ELEVATE
+YOUR STYLE.
+Discover premium streetwear made for everyday confidence. Clean looks. Strong identity. Your style, your rules.
+EXPLORE COLLECTION
+FIND YOUR LOOK
+SHOP BY CATEGORY
+HOODIES ↗
+T-SHIRTS ↗
+PANTS ↗
+SWEATSHIRTS ↗
+THE COLLECTION
+Loading products...
+SILKMARK COLLECTION.
+PREMIUM STREETWEAR · STYLE YOUR WAY
+© SILKMARK COLLECTION. ALL RIGHTS RESERVED.
+⌂HOME
+☰CATEGORIES
+▢CART
+♙ACCOUNT
