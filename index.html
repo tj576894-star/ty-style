@@ -1,52 +1,217 @@
-SILKMARK COLLECTION | Premium Streetwear
-SILKMARK COLLECTION · PREMIUM STREETWEAR
-☰
-SILKMARK COLLECTION.
-COLLECTION
-SHOP
-BAG 0
-SILKMARK COLLECTION.
-×
-HOME
-GLASSES+
-ALL GLASSES
-T-SHIRTS+
-ALL T-SHIRTS
-SWEATSHIRTS+
-ALL SWEATSHIRTS
-CARGO PANTS+
-ALL CARGO PANTS
-PANTS+
-ALL PANTS
-UNDERWEAR+
-ALL UNDERWEAR
-CAPS+
-ALL CAPS
-HOODIES+
-ALL HOODIES
-WATCHES+
-ALL WATCHES
-SHOES+
-ALL SHOES
-JEANS+
-ALL JEANS
-NEW SEASON · NEW ATTITUDE
-ELEVATE
-YOUR STYLE.
-Discover premium streetwear made for everyday confidence. Clean looks. Strong identity. Your style, your rules.
-EXPLORE COLLECTION
-FIND YOUR LOOK
-SHOP BY CATEGORY
-HOODIES ↗
-T-SHIRTS ↗
-PANTS ↗
-SWEATSHIRTS ↗
-THE COLLECTION
-Loading products...
-SILKMARK COLLECTION.
-PREMIUM STREETWEAR · STYLE YOUR WAY
-© SILKMARK COLLECTION. ALL RIGHTS RESERVED.
-⌂HOME
-☰CATEGORIES
-▢CART
-♙ACCOUNT
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="9FMTyPYIrOgEdHx5uIQRGyKRDDZ13jnEymcu937a4g4">
+<title>SILKMARK COLLECTION | Premium Streetwear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Montserrat,Arial,sans-serif;color:#171717;background:#fff}
+a{text-decoration:none;color:inherit}
+button{font:inherit;cursor:pointer}
+.top-strip{background:#171717;color:#fff;text-align:center;padding:9px;font-size:10px;letter-spacing:2px}
+.site-header{height:82px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee;background:#fff;position:sticky;top:0;z-index:100}
+.logo{font-size:clamp(17px,2.5vw,27px);font-weight:900;letter-spacing:-1.2px}
+.logo span{color:#999}
+.header-actions{display:flex;align-items:center;gap:25px;font-size:11px;font-weight:800}
+.header-actions button{background:none;border:0;font-weight:800}
+.menu-toggle{border:0;background:none;font-size:23px}
+.hero{min-height:570px;background:linear-gradient(90deg,rgba(0,0,0,.83),rgba(0,0,0,.12)),url('https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=85') center/cover;display:flex;align-items:center;padding:60px 9%;color:#fff}
+.hero-content{max-width:570px}
+.hero-kicker{font-size:11px;letter-spacing:5px;color:#ccc;font-weight:700}
+.hero h1{font-size:clamp(42px,7vw,82px);line-height:1.02;letter-spacing:-4px;margin:20px 0;font-weight:900}
+.hero p{font-size:13px;color:#ddd;line-height:2;max-width:430px}
+.hero-button{display:inline-block;background:#fff;color:#111;padding:17px 30px;margin-top:20px;font-size:10px;font-weight:900;letter-spacing:2px}
+.section{padding:75px 7%}
+.section-heading{text-align:center;margin-bottom:38px}
+.section-heading p{font-size:10px;letter-spacing:4px;color:#888;font-weight:800}
+.section-heading h2{font-size:32px;font-weight:900;letter-spacing:-1.5px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category-tile{min-height:230px;background:#222;color:#fff;display:flex;align-items:end;padding:22px;position:relative;overflow:hidden}
+.category-tile:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.8))}
+.category-tile strong{position:relative;font-size:17px;letter-spacing:1px}
+.category-tile:hover{opacity:.85}
+.products-section{padding:70px 7%}
+.products-section h2{text-align:center;font-size:30px;font-weight:900;margin-bottom:35px}
+#product-container{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#product-container img{width:100%;object-fit:cover}
+
+/* PREMIUM CATEGORY SIDE PANEL */
+.category-drawer{position:fixed;inset:0;z-index:500;visibility:hidden;pointer-events:none}
+.category-drawer.open{visibility:visible;pointer-events:auto}
+.drawer-overlay{position:absolute;inset:0;background:rgba(0,0,0,.58);opacity:0;transition:opacity .3s}
+.category-drawer.open .drawer-overlay{opacity:1}
+.drawer-panel{position:absolute;left:0;top:0;bottom:0;width:min(390px,88%);background:#fff;padding:25px 26px 35px;overflow-y:auto;transform:translateX(-100%);transition:transform .32s ease;box-shadow:8px 0 30px #00000012}
+.category-drawer.open .drawer-panel{transform:translateX(0)}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e8e8e8;padding-bottom:20px;margin-bottom:5px}
+.drawer-top strong{font-size:20px;font-weight:900;letter-spacing:-.6px}
+.drawer-close{background:none;border:0;font-size:31px;font-weight:300;line-height:1;padding:3px 8px}
+.drawer-home{display:flex;align-items:center;min-height:55px;border-bottom:1px solid #e8e8e8;font-size:12px;font-weight:800;letter-spacing:1.2px}
+.drawer-categories{margin-top:0}
+.drawer-item{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid #e8e8e8}
+.drawer-item>a{display:flex;align-items:center;flex:1;align-self:stretch;font-size:12px;font-weight:800;letter-spacing:1.2px;cursor:pointer}
+.drawer-item>button{width:42px;height:42px;background:transparent;border:0;font-size:22px;font-weight:400;color:#171717;transition:transform .2s}
+.drawer-item>button[aria-expanded="true"]{transform:rotate(45deg)}
+.sub-links{display:none;padding:3px 0 10px 15px;background:#fafafa;border-bottom:1px solid #e8e8e8}
+.sub-links.show{display:block}
+.sub-links a{display:block;padding:11px 0;color:#666;font-size:11px;font-weight:600;cursor:pointer}
+.sub-links a:hover,.drawer-item>a:hover{color:#888}
+.mobile-nav{display:none}
+.site-footer{background:#171717;color:white;padding:45px 7%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.site-footer strong{font-size:20px;font-weight:900}
+.site-footer p{font-size:10px;color:#aaa;letter-spacing:1px}
+@media(max-width:850px){
+.category-grid{grid-template-columns:repeat(2,1fr)}
+#product-container{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hero{min-height:490px}
+}
+@media(max-width:600px){
+.site-header{height:65px;padding:0 5%}
+.logo{font-size:clamp(15px,4vw,21px);letter-spacing:-.8px}
+.header-actions{gap:12px}
+.header-actions .desktop-link{display:none}
+.hero{min-height:480px;padding:45px 7%;background-position:60% center}
+.hero h1{letter-spacing:-2px}
+.section,.products-section{padding:50px 15px}
+.category-grid{gap:9px}
+.category-tile{min-height:165px;padding:14px}
+.category-tile strong{font-size:13px}
+#product-container{gap:10px}
+.drawer-panel{padding:20px 21px 90px}
+.mobile-nav{position:fixed;bottom:0;left:0;right:0;height:65px;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;z-index:90}
+.mobile-nav a,.mobile-nav button{background:none;border:0;text-align:center;font-size:9px;font-weight:800;display:flex;flex-direction:column;gap:4px;align-items:center}
+.mobile-nav span{font-size:19px}
+.site-footer{padding-bottom:90px;text-align:center;justify-content:center}
+}
+</style>
+</head>
+
+<body>
+<div class="top-strip">SILKMARK COLLECTION · PREMIUM STREETWEAR</div>
+
+<header class="site-header">
+    <button class="menu-toggle" onclick="toggleCategoryMenu()" aria-label="Open categories">☰</button>
+    <a href="index.html" class="logo">SILKMARK COLLECTION<span>.</span></a>
+    <div class="header-actions">
+        <a class="desktop-link" href="#collections">COLLECTION</a>
+        <a class="desktop-link" href="#products">SHOP</a>
+        <button onclick="openCart()">BAG <span id="cart-count">0</span></button>
+    </div>
+</header>
+
+<div class="category-drawer" id="category-drawer" aria-hidden="true">
+    <div class="drawer-overlay" onclick="toggleCategoryMenu()"></div>
+    <nav class="drawer-panel" aria-label="Shop categories">
+        <div class="drawer-top">
+            <strong>SILKMARK COLLECTION.</strong>
+            <button class="drawer-close" onclick="toggleCategoryMenu()" aria-label="Close categories">×</button>
+        </div>
+        <a class="drawer-home" href="index.html" onclick="toggleCategoryMenu()">HOME</a>
+
+        <div class="drawer-categories">
+            <div class="drawer-item"><a onclick="filterCategory('Glasses')">GLASSES</a><button aria-label="Expand Glasses" aria-expanded="false" onclick="toggleSubmenu('cat-glasses',this)">+</button></div>
+            <div class="sub-links" id="cat-glasses"><a onclick="filterCategory('Glasses')">ALL GLASSES</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Shirts')">T-SHIRTS</a><button aria-label="Expand T-Shirts" aria-expanded="false" onclick="toggleSubmenu('cat-tshirts',this)">+</button></div>
+            <div class="sub-links" id="cat-tshirts"><a onclick="filterCategory('Shirts')">ALL T-SHIRTS</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Sweatshirts')">SWEATSHIRTS</a><button aria-label="Expand Sweatshirts" aria-expanded="false" onclick="toggleSubmenu('cat-sweatshirts',this)">+</button></div>
+            <div class="sub-links" id="cat-sweatshirts"><a onclick="filterCategory('Sweatshirts')">ALL SWEATSHIRTS</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Cargo Pants')">CARGO PANTS</a><button aria-label="Expand Cargo Pants" aria-expanded="false" onclick="toggleSubmenu('cat-cargo',this)">+</button></div>
+            <div class="sub-links" id="cat-cargo"><a onclick="filterCategory('Cargo Pants')">ALL CARGO PANTS</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Pants')">PANTS</a><button aria-label="Expand Pants" aria-expanded="false" onclick="toggleSubmenu('cat-pants',this)">+</button></div>
+            <div class="sub-links" id="cat-pants"><a onclick="filterCategory('Pants')">ALL PANTS</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Underwear')">UNDERWEAR</a><button aria-label="Expand Underwear" aria-expanded="false" onclick="toggleSubmenu('cat-underwear',this)">+</button></div>
+            <div class="sub-links" id="cat-underwear"><a onclick="filterCategory('Underwear')">ALL UNDERWEAR</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Caps')">CAPS</a><button aria-label="Expand Caps" aria-expanded="false" onclick="toggleSubmenu('cat-caps',this)">+</button></div>
+            <div class="sub-links" id="cat-caps"><a onclick="filterCategory('Caps')">ALL CAPS</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Hoodies')">HOODIES</a><button aria-label="Expand Hoodies" aria-expanded="false" onclick="toggleSubmenu('cat-hoodies',this)">+</button></div>
+            <div class="sub-links" id="cat-hoodies"><a onclick="filterCategory('Hoodies')">ALL HOODIES</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Watches')">WATCHES</a><button aria-label="Expand Watches" aria-expanded="false" onclick="toggleSubmenu('cat-watches',this)">+</button></div>
+            <div class="sub-links" id="cat-watches"><a onclick="filterCategory('Watches')">ALL WATCHES</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Shoes')">SHOES</a><button aria-label="Expand Shoes" aria-expanded="false" onclick="toggleSubmenu('cat-shoes',this)">+</button></div>
+            <div class="sub-links" id="cat-shoes"><a onclick="filterCategory('Shoes')">ALL SHOES</a></div>
+            <div class="drawer-item"><a onclick="filterCategory('Jeans')">JEANS</a><button aria-label="Expand Jeans" aria-expanded="false" onclick="toggleSubmenu('cat-jeans',this)">+</button></div>
+            <div class="sub-links" id="cat-jeans"><a onclick="filterCategory('Jeans')">ALL JEANS</a></div>
+        </div>
+    </nav>
+</div>
+
+<main>
+<section class="hero">
+    <div class="hero-content">
+        <p class="hero-kicker">NEW SEASON · NEW ATTITUDE</p>
+        <h1>ELEVATE<br>YOUR STYLE.</h1>
+        <p>Discover premium streetwear made for everyday confidence. Clean looks. Strong identity. Your style, your rules.</p>
+        <a href="#products" class="hero-button">EXPLORE COLLECTION</a>
+    </div>
+</section>
+
+<section class="section" id="collections">
+    <div class="section-heading">
+        <p>FIND YOUR LOOK</p>
+        <h2>SHOP BY CATEGORY</h2>
+    </div>
+    <div class="category-grid">
+        <a class="category-tile" href="#products" onclick="filterCategory('Hoodies')"><strong>HOODIES ↗</strong></a>
+        <a class="category-tile" href="#products" onclick="filterCategory('Shirts')"><strong>T-SHIRTS ↗</strong></a>
+        <a class="category-tile" href="#products" onclick="filterCategory('Pants')"><strong>PANTS ↗</strong></a>
+        <a class="category-tile" href="#products" onclick="filterCategory('Sweatshirts')"><strong>SWEATSHIRTS ↗</strong></a>
+    </div>
+</section>
+
+<section class="products-section" id="products">
+    <h2>THE COLLECTION</h2>
+    <div id="product-container"><p>Loading products...</p></div>
+</section>
+</main>
+
+<footer class="site-footer">
+    <strong>SILKMARK COLLECTION.</strong>
+    <p>PREMIUM STREETWEAR · STYLE YOUR WAY</p>
+    <p>© SILKMARK COLLECTION. ALL RIGHTS RESERVED.</p>
+</footer>
+
+<nav class="mobile-nav">
+    <a href="index.html"><span>⌂</span>HOME</a>
+    <button onclick="toggleCategoryMenu()"><span>☰</span>CATEGORIES</button>
+    <button onclick="openCart()"><span>▢</span>CART</button>
+    <a href="admin.html"><span>♙</span>ACCOUNT</a>
+</nav>
+
+<script src="script.js"></script>
+<script>
+function toggleCategoryMenu(){
+    const drawer = document.getElementById('category-drawer');
+    const isOpen = drawer.classList.toggle('open');
+    drawer.setAttribute('aria-hidden', String(!isOpen));
+}
+function toggleSubmenu(id, button){
+    const menu = document.getElementById(id);
+    const willOpen = !menu.classList.contains('show');
+    menu.classList.toggle('show', willOpen);
+    if(button) button.setAttribute('aria-expanded', String(willOpen));
+}
+function filterCategory(category){
+    if(typeof window.filterProducts === 'function'){
+        window.filterProducts(category);
+    }else if(typeof window.filterByCategory === 'function'){
+        window.filterByCategory(category);
+    }else{
+        const cards = document.querySelectorAll('#product-container > *');
+        cards.forEach(card => {
+            const text = (card.innerText || '').toLowerCase();
+            card.style.display = text.includes(category.toLowerCase()) ? '' : 'none';
+        });
+    }
+    const drawer = document.getElementById('category-drawer');
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden','true');
+    document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+</script>
+</body>
+</html>
